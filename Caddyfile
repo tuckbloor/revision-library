@@ -1,0 +1,14 @@
+{
+    auto_https disable_redirects
+    skip_install_trust
+}
+
+{$DOCUMENT_GATEWAY_HOST:documents.internal} {
+    bind {$DOCUMENT_GATEWAY_BIND:127.0.0.1}
+    tls internal
+    header {
+        Strict-Transport-Security "max-age=86400"
+        X-Content-Type-Options nosniff
+    }
+    reverse_proxy 127.0.0.1:8013
+}
