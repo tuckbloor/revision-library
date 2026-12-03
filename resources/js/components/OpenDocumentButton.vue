@@ -30,17 +30,30 @@ async function open() {
                 'Content-Type': 'application/json',
                 'X-XSRF-TOKEN': xsrf,
             },
-            body: JSON.stringify({ desktop: ['localhost', '127.0.0.1'].includes(location.hostname) && location.port === '8013' }),
+            body: JSON.stringify({
+                desktop:
+                    ['localhost', '127.0.0.1'].includes(location.hostname) &&
+                    location.port === '8013',
+            }),
         });
         const data = await response.json();
         if (!response.ok)
             throw new Error(data.message ?? 'Could not open this document.');
         if (!data.local) {
             const address = new URL(data.address);
-            if (address.protocol !== 'https:' || address.origin !== location.origin) {
-                throw new Error('Open this library through its approved HTTPS gateway.');
+            if (
+                address.protocol !== 'https:' ||
+                address.origin !== location.origin
+            ) {
+                throw new Error(
+                    'Open this library through its approved HTTPS gateway.',
+                );
             }
-            location.href = 'document-server://' + data.editor + '/' + address.pathname.replace(/^\/dav\/edit\//, '');
+            location.href =
+                'document-server://' +
+                data.editor +
+                '/' +
+                address.pathname.replace(/^\/dav\/edit\//, '');
         }
         emit('opened');
         message.value =

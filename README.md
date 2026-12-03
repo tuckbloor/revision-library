@@ -50,7 +50,6 @@ Editors and administrators can use **Add file**. Drop a file into the dialog or 
 
 The Windows startup script allows uploads up to **16 MiB**. The dialog displays the actual limit for the running server. Administrators can choose **Restrict access** before adding a file.
 
-
 ## Administrator guide
 
 ### Manage files
@@ -74,22 +73,20 @@ In **Version history**, select **Download** to retrieve the exact saved copy. To
 
 For example, restoring version 2 when version 3 is current creates version 4 from the contents of version 2. Versions 2 and 3 remain in history. The new entry records who restored it and which version was used. Close the editor before restoring a locked file.
 
-
 ### Staff roles and WebDAV keys
 
 In **Staff and WebDAV access**, assign the account a role and select **Save role**.
 
-| Role | What the person can do |
-| --- | --- |
-| Administrator | Manage files, staff roles, access keys, sharing, history, and restores. |
-| Editor | Add files and edit shared files where their permissions allow. |
-| Read-only | Open files where their permissions allow. An administrator can grant edit access to an individual file. |
-| No access | Sign in and request a role. Library files stay private. |
+| Role          | What the person can do                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------- |
+| Administrator | Manage files, staff roles, access keys, sharing, history, and restores.                                 |
+| Editor        | Add files and edit shared files where their permissions allow.                                          |
+| Read-only     | Open files where their permissions allow. An administrator can grant edit access to an individual file. |
+| No access     | Sign in and request a role. Library files stay private.                                                 |
 
 For manual WebDAV connections, select **Issue key** and give the key to the intended staff member through an approved private channel. The key is shown once, and issuing another replaces it. **Revoke key** ends manual WebDAV access for that key. The normal browser **Open** workflow uses the signed-in account and a short-lived, file-specific editor link.
 
 The app protects the last administrator from deletion or removal of the admin role.
-
 
 ## Run the app on Windows
 
@@ -148,4 +145,3 @@ A completed backup in `storage/app/private/backups/` contains a verified SQLite 
 ### What belongs in GitHub
 
 Commit the source, migrations, launcher scripts, this README, and its demo screenshots. Keep real documents, the SQLite database, private storage, backups, and the live `.env` outside Git. Use `.env.example` as the configuration template.
-
